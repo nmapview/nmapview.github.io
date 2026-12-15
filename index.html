@@ -251,11 +251,16 @@
   }
 
   /* ── MATERIAL 3 PILL-TABBED 4-VIEW REPORT INSPECTOR ── */
+  .report-head {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+    margin-bottom: 36px;
+  }
+  .report-head .sec-h2 { margin-bottom: 0; }
   .view-tabs {
     display: inline-flex; flex-wrap: wrap; gap: 6px;
     padding: 6px; border-radius: 9999px;
     background: var(--surface-high);
-    margin-bottom: 32px;
   }
   .view-tab {
     font-family: var(--display); font-size: 14px; font-weight: 600;
@@ -507,13 +512,14 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
 
   <section class="section-surface" id="report">
     <div class="wrap">
-      <h2 class="sec-h2">Inside the Nmap HTML report</h2>
-
-      <div class="view-tabs" role="tablist" aria-label="NmapView report sections">
-        <button type="button" class="view-tab" role="tab" aria-selected="true" data-tab="hosts">Hosts</button>
-        <button type="button" class="view-tab" role="tab" aria-selected="false" data-tab="services">Services</button>
-        <button type="button" class="view-tab" role="tab" aria-selected="false" data-tab="inventory">Inventory</button>
-        <button type="button" class="view-tab" role="tab" aria-selected="false" data-tab="details">Details</button>
+      <div class="report-head">
+        <h2 class="sec-h2">Inside the Nmap HTML report</h2>
+        <div class="view-tabs" role="tablist" aria-label="NmapView report sections">
+          <button type="button" class="view-tab" role="tab" aria-selected="true" data-tab="hosts">Hosts</button>
+          <button type="button" class="view-tab" role="tab" aria-selected="false" data-tab="services">Services</button>
+          <button type="button" class="view-tab" role="tab" aria-selected="false" data-tab="inventory">Inventory</button>
+          <button type="button" class="view-tab" role="tab" aria-selected="false" data-tab="details">Details</button>
+        </div>
       </div>
 
       <div class="view-panel" role="tabpanel" data-panel="hosts">
