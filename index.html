@@ -247,10 +247,7 @@
     font-family: var(--display);
     font-size: clamp(26px, 3vw, 36px); font-weight: 600;
     line-height: 1.15; letter-spacing: -0.025em; color: var(--ink);
-    margin-bottom: 12px;
-  }
-  .sec-sub {
-    font-size: 16px; color: var(--ink-2); max-width: 60ch; margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   /* ── MATERIAL 3 PILL-TABBED 4-VIEW REPORT INSPECTOR ── */
@@ -511,7 +508,6 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
   <section class="section-surface" id="report">
     <div class="wrap">
       <h2 class="sec-h2">Inside the Nmap HTML report</h2>
-      <p class="sec-sub">Summary metrics and global regex highlighting sit at the top, followed by four structured views.</p>
 
       <div class="view-tabs" role="tablist" aria-label="NmapView report sections">
         <button type="button" class="view-tab" role="tab" aria-selected="true" data-tab="hosts">Hosts</button>
@@ -700,7 +696,7 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
   <section class="section-tonal" id="workflows">
     <div class="wrap">
       <h2 class="sec-h2">Common Nmap reporting workflows</h2>
-      <div class="ledger" style="margin-top: 28px;">
+      <div class="ledger">
         <div class="ledger-row">
           <div class="ledger-name">Internal network assessments</div>
           <div class="ledger-desc">Review hosts, version drift, missing SMB signing, SMBv1, and weak TLS directly on a jump box in restricted networks without standing up a reporting server.</div>
