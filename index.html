@@ -514,7 +514,7 @@
       <div>
         <h1>Nmap XML into one offline HTML report</h1>
         <p class="hero-sub">
-          Built for analysis, triage, and pentest reporting. Open the generated HTML dashboard locally, even in restricted networks, to search, investigate, and export aggregated scan data with no backend or database.
+          Free, open-source XSLT stylesheet for analysis, triage, and pentest reporting. Open the generated HTML dashboard locally, even in restricted networks, to search, investigate, and export aggregated scan data with no server, no external CDNs, and no telemetry.
         </p>
         <div class="hero-actions">
           <a href="https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl" class="btn btn-filled btn-lg">
@@ -536,10 +536,7 @@
 https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
 
 <span class="c-com"># 2. Transform Nmap XML into an HTML report</span>
-<span class="c-cmd">xsltproc</span> -o <span class="c-str">report.html</span> NmapView.xsl scan.xml
-
-<span class="c-com"># 3. Open locally in any modern browser</span>
-<span class="c-cmd">open</span> <span class="c-str">report.html</span></div>
+<span class="c-cmd">xsltproc</span> -o <span class="c-str">report.html</span> NmapView.xsl scan.xml</div>
         </div>
         <div class="hero-chip">
           <span>No CLI available? Convert files locally in the <a href="https://möbius.band/proc/">browser-based transformer</a> with zero uploads.</span>
@@ -575,11 +572,11 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
       <div class="view-panel" role="tabpanel" data-panel="hosts">
         <div class="view-copy">
           <h3>Host triage and scoping</h3>
-          <p>Review hosts by IP, hostname, MAC/vendor, OS estimate, open TCP/UDP counts, uptime, hops, and rarity score. Selecting hosts in Host Scope recalculates every downstream table, export, and SVG chart immediately.</p>
+          <p>Review hosts by IP, hostname, MAC/vendor, OS estimate, open TCP/UDP counts, uptime, hops, and rarity score. Selecting hosts in Host Scope recalculates every table, export, and chart for that subset.</p>
           <ul class="view-bullets">
-            <li>Self-information rarity scoring floats unusual host profiles to the top</li>
-            <li>Dual-stack IPv4/IPv6 preservation and duplicate host merging</li>
-            <li>Down hosts hidden by default on large scans, toggleable in Settings</li>
+            <li>Rarity scoring floats unusual host profiles to the top automatically</li>
+            <li>Preserves dual-stack IPv4/IPv6 addresses and merges duplicate host entries</li>
+            <li>Hides down hosts by default on large scans (toggleable in Settings)</li>
           </ul>
         </div>
         <div class="view-visuals">
@@ -594,7 +591,7 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
             </svg>
             <div>
               <h4>Open Ports Per Host</h4>
-              <p>Horizontally scrollable TCP/UDP port counts paired with a service rarity overlay.</p>
+              <p>Compare TCP/UDP exposure per host with a service rarity overlay.</p>
             </div>
           </div>
           <div class="visual-row">
@@ -607,7 +604,7 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
             </svg>
             <div>
               <h4>Operating System Distribution</h4>
-              <p>Squarified treemap of detected OS families and versions with click drill-down.</p>
+              <p>See which OS families and versions dominate, and click to drill down.</p>
             </div>
           </div>
         </div>
@@ -616,10 +613,10 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
       <div class="view-panel" role="tabpanel" data-panel="services" hidden>
         <div class="view-copy">
           <h3>Exposed endpoints and target extraction</h3>
-          <p>Inspect open ports with versions, HTTP stacks, CVEHunter CPE lookups, Vulners entries, and TLS/SMB finding badges. Search scripts or TLS/STARTTLS ports, then copy target lists directly into downstream tools.</p>
+          <p>Inspect open ports with versions, HTTP metadata, CVEHunter CPE lookups, Vulners entries, and TLS/SMB finding badges. Filter by service or script output, then copy ready-to-pipe targets.</p>
           <ul class="view-bullets">
             <li>High-recall search across TLS, SSL, STARTTLS, scripts, and SMB findings</li>
-            <li>Cascading Copy menu: IP:Port, hostname-preferring Host:Port, and SNI-aware URLs</li>
+            <li>Copy IP:Port, hostname-preferring Host:Port, or SNI-aware URLs</li>
             <li>Full IPv6 bracket formatting and direct CVEHunter CPE lookup links</li>
           </ul>
         </div>
@@ -633,7 +630,7 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
             </svg>
             <div>
               <h4>Service Distribution Across Hosts</h4>
-              <p>Direct-labeled horizontal stacked bar with optional grouping for minor services.</p>
+              <p>See relative service share across hosts, with optional grouping for rare services.</p>
             </div>
           </div>
           <div class="visual-row">
@@ -648,7 +645,7 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
             </svg>
             <div>
               <h4>Host-Service Relationships</h4>
-              <p>Bipartite Sankey mapping hosts to services, automatically omitted on dense scopes.</p>
+              <p>See which hosts run which services, separating shared baselines from one-offs.</p>
             </div>
           </div>
         </div>
@@ -659,9 +656,9 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
           <h3>Software baselines and version drift</h3>
           <p>Group hosts by service, product, and version variant. HTTP headers, TLS metadata, and NSE output stay attached to each variant so outlier builds stand out immediately.</p>
           <ul class="view-bullets">
-            <li>Separates repeated baselines from single-host or outdated software variants</li>
-            <li>Live service/@conf reliability threshold adjustment in Settings</li>
-            <li>Nested host tables with full copy and export support per service group</li>
+            <li>Separates repeated baselines from single-host or outdated software versions</li>
+            <li>Adjust service confidence filtering live in Settings</li>
+            <li>Per-service host tables with inline copy and export actions</li>
           </ul>
         </div>
         <div class="view-visuals">
@@ -680,7 +677,7 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
             </svg>
             <div>
               <h4>Host-Port Matrix</h4>
-              <p>Uncapped sparse port matrix across all scoped hosts with 95th-percentile uncommon port highlights.</p>
+              <p>Spot which ports are open on which hosts, with uncommon ports highlighted.</p>
             </div>
           </div>
           <div class="visual-row">
@@ -700,7 +697,7 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
             </svg>
             <div>
               <h4>Service-Port Heatmap</h4>
-              <p>Service frequency by port number to verify standard bindings and spot non-standard ports.</p>
+              <p>See which services run on which ports to catch non-standard bindings.</p>
             </div>
           </div>
         </div>
@@ -709,11 +706,11 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
       <div class="view-panel" role="tabpanel" data-panel="details" hidden>
         <div class="view-copy">
           <h3>Per-host evidence and local triage</h3>
-          <p>Drill into each host's complete port table, OS matches, CPE lookups (NVD and CVEHunter), Vulners entries, port scripts, and host-level scripts without leaving the report.</p>
+          <p>Drill into each host's complete port table, OS matches, CPE lookups (NVD and CVEHunter), Vulners entries, port scripts, and host-level scripts in one place.</p>
           <ul class="view-bullets">
-            <li>Analyst Triage Mode stores host review statuses and notes locally across all views</li>
-            <li>Export triage notes and filtered tables to CSV, Excel (.xlsx), JSON, or Markdown</li>
-            <li>Strict offline Content Security Policy guarantees zero outbound requests</li>
+            <li>Analyst Triage Mode keeps per-host status and notes synced in your browser</li>
+            <li>Export filtered tables to quoted CSV, native Excel (.xlsx), JSON, or Markdown</li>
+            <li>Enforces a strict Content Security Policy with zero external CDNs or telemetry</li>
           </ul>
         </div>
         <div class="view-visuals">
@@ -728,7 +725,7 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
             </svg>
             <div>
               <h4>Analyst Triage Mode</h4>
-              <p>Per-host status badges and notes synced in localStorage across Hosts, Services, Inventory, and Details.</p>
+              <p>Track host review statuses and notes locally across all views, with JSON and Markdown export for sharing.</p>
             </div>
           </div>
           <div class="visual-row">
@@ -740,8 +737,8 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
               <path d="M46 21H58M58 21L53 16M58 21L53 26" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <div>
-              <h4>Offline Exports &amp; Target Copy</h4>
-              <p>Quoted CSV, native Excel (.xlsx), JSON, Markdown tables, and ready-to-pipe host/URL lists.</p>
+              <h4>Built-in Exports &amp; Target Copy</h4>
+              <p>Download filtered tables as CSV, Excel (.xlsx), JSON, or Markdown, or copy ready-to-pipe target lists.</p>
             </div>
           </div>
         </div>
@@ -755,15 +752,15 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
       <div class="ledger">
         <div class="ledger-row">
           <div class="ledger-name">Internal network assessments</div>
-          <div class="ledger-desc">Review hosts, version drift, missing SMB signing, SMBv1, and weak TLS directly on a jump box in restricted networks without standing up a reporting server.</div>
+          <div class="ledger-desc">Review hosts, version drift, missing SMB signing, SMBv1, and weak TLS directly on a jump box without standing up a reporting server.</div>
         </div>
         <div class="ledger-row">
           <div class="ledger-name">Attack surface reviews</div>
-          <div class="ledger-desc">Map exposed services, filter TLS and STARTTLS endpoints, inspect certificate expiry or self-signed chains, and compare periodic scans.</div>
+          <div class="ledger-desc">Map exposed services, filter TLS and STARTTLS endpoints, and spot expired or self-signed certificates at a glance.</div>
         </div>
         <div class="ledger-row">
           <div class="ledger-name">Pentest reporting</div>
-          <div class="ledger-desc">Attach one offline HTML file as an interactive appendix, or copy filtered Markdown tables into Obsidian, Notion, SysReptor, or GitHub.</div>
+          <div class="ledger-desc">Attach the HTML report as an interactive appendix, or copy filtered Markdown tables into Obsidian, Notion, SysReptor, or GitHub.</div>
         </div>
         <div class="ledger-row">
           <div class="ledger-name">Downstream tool handoff</div>
@@ -771,11 +768,11 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
         </div>
         <div class="ledger-row">
           <div class="ledger-name">Structured input for scripts and LLMs</div>
-          <div class="ledger-desc">Export scoped CSV, JSON, or Markdown. Normalized service tables are cleaner to script against or pass as LLM context than raw Nmap XML.</div>
+          <div class="ledger-desc">Normalized service tables are far cleaner to parse in scripts or pass as LLM prompt context than raw Nmap XML.</div>
         </div>
         <div class="ledger-row">
           <div class="ledger-name">Asset inventory</div>
-          <div class="ledger-desc">Track exposed services across recurring scans and export native Excel (.xlsx) or CSV sheets for audit and engineering teams.</div>
+          <div class="ledger-desc">Turn scan results into a clean service and version inventory spreadsheet for audit, compliance, and engineering teams.</div>
         </div>
       </div>
     </div>
@@ -787,50 +784,30 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
 
       <div class="faq-list">
         <details class="faq-item">
-          <summary><h3>What is NmapView?</h3></summary>
+          <summary><h3>Do generated reports make any external CDN, font, or telemetry requests?</h3></summary>
           <div class="faq-content">
-            <p>NmapView is an open-source XSLT stylesheet that converts Nmap XML output into a single, self-contained HTML report. Hosts, open services, software variants, TLS certificates, SMB findings, CPEs, and NSE script output are grouped into searchable tables and inline SVG charts.</p>
+            <p>No. Every generated HTML report is 100% self-contained with zero external CDNs, zero Google Fonts, and zero telemetry. All CSS, JavaScript, exporters, and inline SVG charts are bundled inside the file under a strict offline Content Security Policy (<code>connect-src 'none'</code>), so opening a report on a client network or in a restricted environment makes zero outbound calls.</p>
           </div>
         </details>
         <details class="faq-item">
-          <summary><h3>How do I convert Nmap XML into an HTML report?</h3></summary>
+          <summary><h3>How large of a scan can NmapView handle?</h3></summary>
           <div class="faq-content">
-            <p>Run <code>xsltproc</code> against your scan XML:</p>
-            <pre><code>xsltproc -o report.html NmapView.xsl scan.xml</code></pre>
-            <p>For large scans, gzip-compress the embedded JSON payload to shrink file size by roughly 80–90%. Modern browsers decompress it natively via <code>DecompressionStream</code>:</p>
+            <p>NmapView is tested with 1,000+ hosts and 5,000+ open services in modern browsers. Deferred row rendering, hiding down hosts by default, sparse SVG matrices, and automatic omission of dense host-service graphs keep large scans responsive, and <strong>Host Scope</strong> lets you narrow tables and charts to a chosen subset on the fly.</p>
+            <p>To shrink large HTML files by roughly 80–90% (decompressed natively in the browser via <code>DecompressionStream</code>), run the optional <a href="https://github.com/dreizehnutters/NmapView/blob/main/tools/compress_report.py" target="_blank" rel="noopener"><code>tools/compress_report.py</code></a> helper script from the repository:</p>
             <pre><code>python3 tools/compress_report.py report.html</code></pre>
           </div>
         </details>
         <details class="faq-item">
-          <summary><h3>Can I convert Nmap XML in the browser without uploading my scan?</h3></summary>
+          <summary><h3>Do Analyst Triage notes travel when I share a report?</h3></summary>
           <div class="faq-content">
-            <p>Yes. If <code>xsltproc</code> is not installed on your machine, the browser-based transformer runs the XSLT conversion locally in your browser. Your XML file is never uploaded or sent over the network.</p>
+            <p>No. Because the HTML file is static, Analyst Triage statuses and notes are stored locally in your browser's <code>localStorage</code> and never modify the file on disk. That keeps private working notes out of client deliverables by default. To share triage notes with teammates, use the Triage menu's JSON or Markdown export.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Can I convert Nmap XML without installing xsltproc?</h3></summary>
+          <div class="faq-content">
+            <p>Yes. The browser-based transformer runs the XSLT conversion locally inside your browser using JavaScript, so your scan XML is never uploaded or transmitted over the network.</p>
             <p><a href="https://möbius.band/proc/" target="_blank" rel="noopener">Open the browser transformer</a></p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary><h3>Does NmapView work offline or in restricted networks?</h3></summary>
-          <div class="faq-content">
-            <p>Yes. Generated reports have zero external runtime dependencies and make no CDN requests. All CSS, table logic, exporters, and SVG charts are bundled inline under a strict offline Content Security Policy, so reports open cleanly without internet access, a backend, or a database.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary><h3>How do I export Nmap XML data to Excel, CSV, JSON, Markdown, or target lists?</h3></summary>
-          <div class="faq-content">
-            <p>Every table includes offline export buttons for quoted CSV, native Excel (<code>.xlsx</code>), JSON, and Markdown tables. Use the <strong>Copy</strong> menu to extract filtered IPs, hostnames, ports, CPEs, <code>IP:Port</code>, hostname-preferring <code>Host:Port</code>, and SNI-aware URLs with IPv6 bracket formatting.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary><h3>What makes NmapView different from standard Nmap XSL stylesheets?</h3></summary>
-          <div class="faq-content">
-            <p>Standard Nmap XSL stylesheets output static tables or pull JavaScript and CSS from external CDNs. NmapView produces a single offline file with multi-column sorting, keyboard search (<code>/</code>), global regex highlighting, Host Scope filtering, Analyst Triage Mode, Dark Mode, and interactive inline SVG charts.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary><h3>Can NmapView handle large Nmap scans?</h3></summary>
-          <div class="faq-content">
-            <p>Yes. Deferred row rendering, hiding down hosts by default, sparse SVG matrices, and automatic omission of dense Sankey graphs keep 500 to 1,000+ host scans usable in modern browsers.</p>
-            <p>For very large scans, <code>tools/compress_report.py</code> cuts file size by 80–90%, and <strong>Host Scope</strong> narrows all tables, exports, and charts to a chosen subset of hosts.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -844,13 +821,7 @@ https://github.com/dreizehnutters/NmapView/releases/latest/download/NmapView.xsl
           <summary><h3>Can I customize report settings or modify the stylesheet?</h3></summary>
           <div class="faq-content">
             <p>The built-in Settings dialog toggles Dark Mode, Analyst Triage Mode, Down Hosts, UDP <code>open|filtered</code> ports, table density, and the <code>service/@conf</code> reliability threshold directly inside any report.</p>
-            <p>To customize layout or styling, edit the modular XSLT, CSS, and JS files under <code>xsl/</code> and rebuild the standalone <code>NmapView.xsl</code> with <code>tools/build_xsl.py</code>.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary><h3>Can I share generated HTML reports with clients or teams?</h3></summary>
-          <div class="faq-content">
-            <p>Yes. Each report is a standalone HTML file that makes no outbound requests when opened, so it can be attached to tickets, archived with assessment artifacts, or shared with clients for offline review in any modern browser.</p>
+            <p>For deeper customization, edit the modular XSLT, CSS, and JS files under <code>xsl/</code> in the repository and rebuild the standalone <code>NmapView.xsl</code> with <a href="https://github.com/dreizehnutters/NmapView/blob/main/tools/build_xsl.py" target="_blank" rel="noopener"><code>tools/build_xsl.py</code></a>.</p>
           </div>
         </details>
       </div>
